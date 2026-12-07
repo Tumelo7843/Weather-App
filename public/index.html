@@ -8,6 +8,30 @@
     <style>
       :root {
         color-scheme: dark;
+        --page-bg: #0b1324;
+        --page-overlay-start: #0b1324a8;
+        --page-overlay-end: #0b1324c2;
+        --page-glow: #23436b88;
+        --page-gradient: #23355a;
+        --text-primary: #f5f7ff;
+        --text-muted: #9eb0cc;
+        --brand-color: #93c5fd;
+        --control-bg: #101d33;
+        --control-border: #ffffff25;
+        --panel-bg: #14223bd9;
+        --panel-border: #ffffff14;
+        --surface-subtle: #ffffff08;
+        --surface-hover: #ffffff12;
+        --status-color: #bac8df;
+        --status-error: #ffaaa6;
+        --place-color: #b7c8e4;
+        --description-color: #c5d4eb;
+        --details-color: #cfdaec;
+        --strong-color: #ffffff;
+        --daily-range-color: #c7d4e8;
+        --empty-color: #aebdd3;
+        --panel-shadow: 0 18px 50px #0002;
+        --suggestion-shadow: 0 12px 30px #0005;
         font-family:
           Inter,
           ui-sans-serif,
@@ -16,8 +40,35 @@
           BlinkMacSystemFont,
           "Segoe UI",
           sans-serif;
-        color: #f5f7ff;
-        background: #0b1324;
+        color: var(--text-primary);
+        background: var(--page-bg);
+      }
+      :root[data-theme="light"] {
+        color-scheme: light;
+        --page-bg: #edf4fb;
+        --page-overlay-start: #edf4f2b8;
+        --page-overlay-end: #edf4fbe8;
+        --page-glow: #ffffffc9;
+        --page-gradient: #dce9f7;
+        --text-primary: #17243a;
+        --text-muted: #5e708a;
+        --brand-color: #2563a8;
+        --control-bg: #ffffffed;
+        --control-border: #19324c24;
+        --panel-bg: #f8fbffee;
+        --panel-border: #162d4818;
+        --surface-subtle: #1d36500b;
+        --surface-hover: #1d365017;
+        --status-color: #405572;
+        --status-error: #b42318;
+        --place-color: #526884;
+        --description-color: #526884;
+        --details-color: #475b74;
+        --strong-color: #17243a;
+        --daily-range-color: #526884;
+        --empty-color: #60738c;
+        --panel-shadow: 0 18px 50px #19345216;
+        --suggestion-shadow: 0 12px 30px #19345224;
       }
       * {
         box-sizing: border-box;
@@ -27,7 +78,7 @@
         min-height: 100vh;
         margin: 0;
         padding: 32px 20px 48px;
-        background: #0b1324;
+        background: var(--page-bg);
       }
       body::before {
         content: "";
@@ -36,9 +87,9 @@
         z-index: 0;
         pointer-events: none;
         background-image:
-          linear-gradient(#0b1324a8, #0b1324c2),
-          radial-gradient(ellipse at 12% 0%, #23436b88 0, transparent 42%),
-          var(--weather-background-image, radial-gradient(ellipse at 95% 30%, #23355a 0, #0b1324 75%));
+          linear-gradient(var(--page-overlay-start), var(--page-overlay-end)),
+          radial-gradient(ellipse at 12% 0%, var(--page-glow) 0, transparent 42%),
+          var(--weather-background-image, radial-gradient(ellipse at 95% 30%, var(--page-gradient) 0, var(--page-bg) 75%));
         background-position: center;
         background-size: cover;
         background-repeat: no-repeat;
@@ -63,7 +114,7 @@
         letter-spacing: -0.04em;
       }
       .brand {
-        color: #93c5fd;
+        color: var(--brand-color);
       }
       .controls {
         display: flex;
@@ -77,14 +128,14 @@
       select,
       button {
         min-height: 42px;
-        border: 1px solid #ffffff25;
+        border: 1px solid var(--control-border);
         border-radius: 12px;
         color: inherit;
         font: inherit;
       }
       input,
       select {
-        background: #101d33;
+        background: var(--control-bg);
         padding: 0 13px;
       }
       input {
@@ -101,10 +152,10 @@
         overflow-y: auto;
         margin: 0;
         padding: 5px;
-        border: 1px solid #ffffff25;
+        border: 1px solid var(--control-border);
         border-radius: 12px;
-        background: #101d33;
-        box-shadow: 0 12px 30px #0005;
+        background: var(--control-bg);
+        box-shadow: var(--suggestion-shadow);
       }
       #citySuggestions[hidden],
       #citySuggestionStatus[hidden] {
@@ -112,7 +163,7 @@
       }
       .city-suggestion-status {
         padding: 10px 12px;
-        color: #bac8df;
+        color: var(--status-color);
         font-size: 0.9rem;
       }
       .city-suggestion {
@@ -123,11 +174,12 @@
         border: 0;
         border-radius: 8px;
         background: transparent;
+        color: var(--text-primary);
         text-align: left;
       }
       .city-suggestion:hover,
       .city-suggestion[aria-selected="true"] {
-        background: #ffffff12;
+        background: var(--surface-hover);
         filter: none;
       }
       .city-suggestion-name,
@@ -136,13 +188,14 @@
       }
       .city-suggestion-location {
         margin-top: 2px;
-        color: #9eb0cc;
+        color: var(--text-muted);
         font-size: 0.82rem;
         font-weight: 400;
       }
       button {
         padding: 0 14px;
         background: #3978e8;
+        color: #ffffff;
         cursor: pointer;
         font-weight: 650;
       }
@@ -150,25 +203,26 @@
         filter: brightness(1.12);
       }
       button.secondary {
-        background: #ffffff12;
+        background: var(--surface-hover);
+        color: var(--text-primary);
       }
       button:disabled {
         opacity: 0.6;
         cursor: wait;
       }
       .panel {
-        background: #14223bd9;
-        border: 1px solid #ffffff14;
+        background: var(--panel-bg);
+        border: 1px solid var(--panel-border);
         border-radius: 20px;
-        box-shadow: 0 18px 50px #0002;
+        box-shadow: var(--panel-shadow);
       }
       #status {
         min-height: 24px;
         margin: 0 0 12px;
-        color: #bac8df;
+        color: var(--status-color);
       }
       #status.error {
-        color: #ffaaa6;
+        color: var(--status-error);
       }
       .current {
         display: grid;
@@ -179,7 +233,7 @@
         margin-bottom: 18px;
       }
       .place {
-        color: #b7c8e4;
+        color: var(--place-color);
         margin: 0 0 7px;
       }
       .current h2 {
@@ -189,7 +243,7 @@
       }
       .description {
         text-transform: capitalize;
-        color: #c5d4eb;
+        color: var(--description-color);
         margin: 8px 0 0;
       }
       .temperature {
@@ -210,10 +264,10 @@
       .details {
         display: grid;
         gap: 10px;
-        color: #cfdaec;
+        color: var(--details-color);
       }
       .details strong {
-        color: white;
+        color: var(--strong-color);
       }
       section {
         padding: 20px;
@@ -231,7 +285,7 @@
         font-size: 1.05rem;
       }
       .muted {
-        color: #9eb0cc;
+        color: var(--text-muted);
         font-size: 0.9rem;
       }
       .hourly-grid {
@@ -244,7 +298,7 @@
         text-align: center;
         padding: 12px 6px;
         border-radius: 14px;
-        background: #ffffff08;
+        background: var(--surface-subtle);
       }
       .hourly p {
         margin: 5px 0;
@@ -258,7 +312,7 @@
         display: grid;
         grid-template-columns: 1.2fr 60px 1fr 1fr;
         align-items: center;
-        border-top: 1px solid #ffffff12;
+        border-top: 1px solid var(--panel-border);
         padding: 8px 4px;
       }
       .daily:first-child {
@@ -269,11 +323,11 @@
       }
       .daily .range {
         text-align: right;
-        color: #c7d4e8;
+        color: var(--daily-range-color);
       }
       .empty {
         padding: 14px;
-        color: #aebdd3;
+        color: var(--empty-color);
       }
       @media (max-width: 650px) {
         body {
@@ -344,6 +398,16 @@
             <option value="metric">°C</option>
             <option value="imperial">°F</option>
           </select>
+          <button
+            type="button"
+            id="themeToggle"
+            class="secondary"
+            aria-label="Switch to light mode"
+            aria-pressed="false"
+            title="Switch to light mode"
+          >
+            ☀ Light
+          </button>
         </div>
       </header>
       <p id="status" role="status" aria-live="polite"></p>

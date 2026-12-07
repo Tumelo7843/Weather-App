@@ -5,6 +5,7 @@ const cityInput = document.getElementById("cityInput");
 const citySuggestions = document.getElementById("citySuggestions");
 const citySuggestionStatus = document.getElementById("citySuggestionStatus");
 const unitsSelect = document.getElementById("unitsSelect");
+const themeToggle = document.getElementById("themeToggle");
 const displayContent = document.getElementById("displayContent");
 const hourlyGrid = document.getElementById("hourlyGrid");
 const dailyList = document.getElementById("dailyList");
@@ -12,6 +13,7 @@ const statusEl = document.getElementById("status");
 
 const savedLocationKey = "weather-app-location";
 const savedUnitsKey = "weather-app-units";
+const savedThemeKey = "weather-app-theme";
 const weatherBackgrounds = {
   clearWarm: "https://images.unsplash.com/photo-1501785888041-af3ef285b470?auto=format&fit=crop&w=1920&q=80",
   clearMild: "https://images.unsplash.com/photo-1500530855697-b586d89ba3ee?auto=format&fit=crop&w=1920&q=80",
@@ -33,6 +35,16 @@ let selectedCityCoordinates = null;
 function setStatus(message = "", isError = false) {
   statusEl.textContent = message;
   statusEl.classList.toggle("error", isError);
+}
+
+function applyTheme(theme) {
+  const isLight = theme === "light";
+  document.documentElement.dataset.theme = isLight ? "light" : "dark";
+  themeToggle.textContent = isLight ? "☾ Dark" : "☀ Light";
+  themeToggle.setAttribute("aria-label", `Switch to ${isLight ? "dark" : "light"} mode`);
+  themeToggle.setAttribute("aria-pressed", String(isLight));
+  themeToggle.title = `Switch to ${isLight ? "dark" : "light"} mode`;
+  document.querySelector('meta[name="theme-color"]').content = isLight ? "#edf4fb" : "#101b32";
 }
 
 function safeText(value) {
@@ -299,6 +311,11 @@ function useMyLocation({ quiet = false } = {}) {
 }
 
 searchBtn.addEventListener("click", searchCity);
+themeToggle.addEventListener("click", () => {
+  const nextTheme = document.documentElement.dataset.theme === "light" ? "dark" : "light";
+  applyTheme(nextTheme);
+  localStorage.setItem(savedThemeKey, nextTheme);
+});
 cityInput.addEventListener("input", updateCitySuggestions);
 cityInput.addEventListener("keydown", event => {
   if (event.key === "ArrowDown" && suggestedCities.length) {
@@ -333,6 +350,9 @@ unitsSelect.addEventListener("change", () => {
 
 const savedUnits = localStorage.getItem(savedUnitsKey);
 if (savedUnits === "imperial" || savedUnits === "metric") unitsSelect.value = savedUnits;
+
+const savedTheme = localStorage.getItem(savedThemeKey);
+applyTheme(savedTheme === "light" ? "light" : "dark");
 
 const savedLocation = localStorage.getItem(savedLocationKey);
 let restoredQuery = null;

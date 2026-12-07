@@ -10,6 +10,7 @@ A responsive weather app that shows the forecast for your current location or a 
 - View current conditions, feels-like temperature, humidity, wind, pressure, the next 18 hours, and a five-day outlook.
 - The page background changes to match the current forecast; clear-sky backgrounds also vary with temperature.
 - Switch between Celsius and Fahrenheit.
+- Toggle between light and dark themes; your choice is saved in this browser.
 - Responsive layout for desktop and mobile.
 
 ## Requirements
