@@ -70,6 +70,9 @@
         flex-wrap: wrap;
         gap: 8px;
       }
+      .city-search {
+        position: relative;
+      }
       input,
       select,
       button {
@@ -86,6 +89,56 @@
       }
       input {
         width: min(250px, 60vw);
+      }
+      .city-suggestions,
+      .city-suggestion-status {
+        position: absolute;
+        top: calc(100% + 6px);
+        right: 0;
+        left: 0;
+        z-index: 5;
+        max-height: 260px;
+        overflow-y: auto;
+        margin: 0;
+        padding: 5px;
+        border: 1px solid #ffffff25;
+        border-radius: 12px;
+        background: #101d33;
+        box-shadow: 0 12px 30px #0005;
+      }
+      #citySuggestions[hidden],
+      #citySuggestionStatus[hidden] {
+        display: none;
+      }
+      .city-suggestion-status {
+        padding: 10px 12px;
+        color: #bac8df;
+        font-size: 0.9rem;
+      }
+      .city-suggestion {
+        display: block;
+        width: 100%;
+        min-height: 0;
+        padding: 9px 10px;
+        border: 0;
+        border-radius: 8px;
+        background: transparent;
+        text-align: left;
+      }
+      .city-suggestion:hover,
+      .city-suggestion[aria-selected="true"] {
+        background: #ffffff12;
+        filter: none;
+      }
+      .city-suggestion-name,
+      .city-suggestion-location {
+        display: block;
+      }
+      .city-suggestion-location {
+        margin-top: 2px;
+        color: #9eb0cc;
+        font-size: 0.82rem;
+        font-weight: 400;
       }
       button {
         padding: 0 14px;
@@ -232,10 +285,12 @@
         .controls {
           width: 100%;
         }
-        .controls input {
+        .city-search {
           flex: 1;
-          width: auto;
           min-width: 140px;
+        }
+        .city-search input {
+          width: 100%;
         }
         .current {
           grid-template-columns: 1fr 1fr;
@@ -261,12 +316,22 @@
       <header>
         <h1><span class="brand">Weather</span> Now</h1>
         <div class="controls" role="search">
-          <input
-            type="search"
-            id="cityInput"
-            placeholder="Search a city…"
-            aria-label="City name"
-          />
+          <div class="city-search" id="citySearch">
+            <input
+              type="search"
+              id="cityInput"
+              placeholder="Search any city…"
+              aria-label="City name"
+              role="combobox"
+              aria-autocomplete="list"
+              aria-controls="citySuggestions"
+              aria-expanded="false"
+              aria-haspopup="listbox"
+              autocomplete="off"
+            />
+            <div id="citySuggestions" class="city-suggestions" role="listbox" aria-label="City suggestions" hidden></div>
+            <p id="citySuggestionStatus" class="city-suggestion-status" role="status" aria-live="polite" hidden></p>
+          </div>
           <button id="searchBtn">Search</button>
           <button
             id="locationBtn"

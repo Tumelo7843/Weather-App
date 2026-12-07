@@ -12,6 +12,51 @@ app.use(express.json());
 
 const API_KEY = process.env.API_KEY;
 
+// Search worldwide city names while keeping the provider API key on the server.
+app.get("/cities", async (req, res) => {
+  try {
+    if (!API_KEY) {
+      return res.status(500).json({ message: "Weather service is not configured. Add API_KEY to .env." });
+    }
+
+    const query = req.query.q;
+    if (typeof query !== "string" || query.trim().length < 2) {
+      return res.status(400).json({ message: "Enter at least two characters to search for a city." });
+    }
+
+    const params = new URLSearchParams({ q: query.trim(), limit: "5", appid: API_KEY });
+    const response = await fetch(`https://api.openweathermap.org/geo/1.0/direct?${params}`);
+    const responseText = await response.text();
+    let data;
+    try {
+      data = JSON.parse(responseText);
+    } catch {
+      console.error("City search provider returned a non-JSON response.");
+      return res.status(502).json({ message: "City search returned an invalid response. Please try again shortly." });
+    }
+    if (!response.ok) {
+      return res.status(response.status).json({ message: data.message || "City search request failed." });
+    }
+    if (!Array.isArray(data) || data.some(city =>
+      !city || typeof city.name !== "string" || !Number.isFinite(city.lat) || !Number.isFinite(city.lon)
+    )) {
+      console.error("City search provider returned invalid results.");
+      return res.status(502).json({ message: "City search returned invalid results. Please try again shortly." });
+    }
+
+    res.json(data.map(city => ({
+      name: city.name,
+      state: typeof city.state === "string" ? city.state : "",
+      country: typeof city.country === "string" ? city.country : "",
+      lat: city.lat,
+      lon: city.lon
+    })));
+  } catch (error) {
+    console.error("City search failed:", error.message);
+    res.status(502).json({ message: "City search is temporarily unavailable." });
+  }
+});
+
 // Get weather by city name or browser-provided coordinates.
 app.get("/weather", async (req, res) => {
   try {

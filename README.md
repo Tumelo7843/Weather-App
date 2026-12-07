@@ -6,7 +6,7 @@ A responsive weather app that shows the forecast for your current location or a 
 
 - Uses browser location on first visit when permission is available; otherwise loads Johannesburg as a fallback.
 - Remembers the last successful location and temperature unit in this browser.
-- Search weather by city name.
+- Search weather by city name, with live worldwide city suggestions as you type.
 - View current conditions, feels-like temperature, humidity, wind, pressure, the next 18 hours, and a five-day outlook.
 - The page background changes to match the current forecast; clear-sky backgrounds also vary with temperature.
 - Switch between Celsius and Fahrenheit.
@@ -15,7 +15,7 @@ A responsive weather app that shows the forecast for your current location or a 
 ## Requirements
 
 - Node.js 18 or newer
-- An OpenWeatherMap API key with access to the 5 day forecast endpoint
+- An OpenWeatherMap API key with access to the 5 day forecast and Geocoding API endpoints
 
 ## Setup
 
@@ -66,5 +66,7 @@ Your browser asks for location permission on first visit. Location access works 
 `GET /weather?city=London&units=metric` returns the forecast for a city.
 
 `GET /weather?lat=-26.2&lon=28.0&units=metric` returns the forecast for coordinates.
+
+`GET /cities?q=London` returns up to five matching cities from the worldwide Geocoding API.
 
 Supported units are `metric` and `imperial`; omitted or unrecognized values default to metric. The OpenWeatherMap API key is read from the server's `API_KEY` environment variable.
