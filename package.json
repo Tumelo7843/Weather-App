@@ -1,5 +1,5 @@
 {
-  "name": "weather-backend",
+  "name": "weather-now-app",
   "version": "1.0.0",
   "main": "server.js",
   "scripts": {
@@ -11,7 +11,7 @@
     "express": "^4.22.1",
     "node-fetch": "^2.7.0"
   },
-  "description": "",
+  "description": "A responsive weather app with location-based forecasts.",
   "repository": {
     "type": "git",
     "url": "git+https://github.com/Tumelo7843/Weather-App.git"
