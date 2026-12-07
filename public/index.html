@@ -23,15 +23,29 @@
         box-sizing: border-box;
       }
       body {
+        position: relative;
         min-height: 100vh;
         margin: 0;
         padding: 32px 20px 48px;
-        background:
-          radial-gradient(ellipse at 12% 0%, #23436b 0, transparent 42%),
-          radial-gradient(ellipse at 95% 30%, #23355a 0, transparent 38%),
-          #0b1324;
+        background: #0b1324;
+      }
+      body::before {
+        content: "";
+        position: fixed;
+        inset: 0;
+        z-index: 0;
+        pointer-events: none;
+        background-image:
+          linear-gradient(#0b1324a8, #0b1324c2),
+          radial-gradient(ellipse at 12% 0%, #23436b88 0, transparent 42%),
+          var(--weather-background-image, radial-gradient(ellipse at 95% 30%, #23355a 0, #0b1324 75%));
+        background-position: center;
+        background-size: cover;
+        background-repeat: no-repeat;
       }
       main {
+        position: relative;
+        z-index: 1;
         width: min(100%, 980px);
         margin: 0 auto;
       }

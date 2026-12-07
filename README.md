@@ -8,6 +8,7 @@ A responsive weather app that shows the forecast for your current location or a 
 - Remembers the last successful location and temperature unit in this browser.
 - Search weather by city name.
 - View current conditions, feels-like temperature, humidity, wind, pressure, the next 18 hours, and a five-day outlook.
+- The page background changes to match the current forecast; clear-sky backgrounds also vary with temperature.
 - Switch between Celsius and Fahrenheit.
 - Responsive layout for desktop and mobile.
 
@@ -40,6 +41,21 @@ A responsive weather app that shows the forecast for your current location or a 
 4. Open [http://localhost:5000](http://localhost:5000).
 
 The `.env` file is local configuration and should not be committed. The app serves the frontend and weather endpoint from the same origin.
+
+## Host the web app
+
+This app needs a Node.js web service: the Express server serves the page and proxies requests to OpenWeatherMap. A static-only host cannot provide the `/weather` endpoint. You will need a hosting provider that supports Node.js and environment variables.
+
+### Deploy with Render
+
+1. Push the project to a Git repository and create a **Web Service** on [Render](https://render.com/), connected to that repository.
+2. Select **Node** as the runtime, set the build command to `npm install`, and the start command to `npm start`.
+3. Add an environment variable named `API_KEY` with your OpenWeatherMap API key. Do not put the key in frontend code or commit it to the repository.
+4. Deploy the service and open the HTTPS URL provided by Render.
+
+For another Node.js host, use the same start command (`npm start`) and configure `API_KEY` in its environment-variable settings. The server uses the host-provided `PORT` automatically; set it yourself only if your provider requires it. Do not deploy only the `public` folder, since that omits the weather API.
+
+The weather-matched background photos are loaded from Unsplash, so visitors need an internet connection to see them. Geolocation requires HTTPS on deployed sites; users can still search for a city if they decline location access.
 
 ## Location access
 

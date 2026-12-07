@@ -9,6 +9,16 @@ const statusEl = document.getElementById("status");
 
 const savedLocationKey = "weather-app-location";
 const savedUnitsKey = "weather-app-units";
+const weatherBackgrounds = {
+  clearWarm: "https://images.unsplash.com/photo-1501785888041-af3ef285b470?auto=format&fit=crop&w=1920&q=80",
+  clearMild: "https://images.unsplash.com/photo-1500530855697-b586d89ba3ee?auto=format&fit=crop&w=1920&q=80",
+  clearCold: "https://images.unsplash.com/photo-1483664852095-d6cc6870702d?auto=format&fit=crop&w=1920&q=80",
+  clouds: "https://images.unsplash.com/photo-1534088568595-a066f410bcda?auto=format&fit=crop&w=1920&q=80",
+  rain: "https://images.unsplash.com/photo-1519692933481-e162a57d6721?auto=format&fit=crop&w=1920&q=80",
+  storm: "https://images.unsplash.com/photo-1500673922987-e212871fec22?auto=format&fit=crop&w=1920&q=80",
+  snow: "https://images.unsplash.com/photo-1418985991508-e47386d96a71?auto=format&fit=crop&w=1920&q=80",
+  fog: "https://images.unsplash.com/photo-1485236715568-ddc5ee6ca227?auto=format&fit=crop&w=1920&q=80"
+};
 let activeQuery = null;
 let requestNumber = 0;
 
@@ -25,6 +35,40 @@ function safeText(value) {
 
 function iconUrl(icon) {
   return `https://openweathermap.org/img/wn/${encodeURIComponent(icon)}@2x.png`;
+}
+
+function updateWeatherBackground(current) {
+  const temperatureCelsius = unitsSelect.value === "metric"
+    ? current.main.temp
+    : (current.main.temp - 32) * 5 / 9;
+  const weather = current.weather[0].main.toLowerCase();
+  let background;
+
+  if (weather === "clear") {
+    background = temperatureCelsius >= 30
+      ? weatherBackgrounds.clearWarm
+      : temperatureCelsius < 10
+        ? weatherBackgrounds.clearCold
+        : weatherBackgrounds.clearMild;
+  } else if (weather === "clouds") {
+    background = weatherBackgrounds.clouds;
+  } else if (weather === "rain" || weather === "drizzle") {
+    background = weatherBackgrounds.rain;
+  } else if (weather === "thunderstorm") {
+    background = weatherBackgrounds.storm;
+  } else if (weather === "snow") {
+    background = weatherBackgrounds.snow;
+  } else if (["mist", "smoke", "haze", "dust", "fog", "sand", "ash", "squall", "tornado"].includes(weather)) {
+    background = weatherBackgrounds.fog;
+  } else {
+    background = temperatureCelsius >= 30
+      ? weatherBackgrounds.clearWarm
+      : temperatureCelsius < 10
+        ? weatherBackgrounds.clearCold
+        : weatherBackgrounds.clearMild;
+  }
+
+  document.body.style.setProperty("--weather-background-image", `url("${background}")`);
 }
 
 async function getWeather(query, { save = true } = {}) {
@@ -48,6 +92,7 @@ async function getWeather(query, { save = true } = {}) {
     if (!Array.isArray(data.list) || !data.list.length) throw new Error("Weather data is unavailable right now.");
     if (currentRequest !== requestNumber) return;
 
+    updateWeatherBackground(data.list[0]);
     displayCurrentWeather(data);
     displayHourlyForecast(data);
     displayDailyForecast(data);
@@ -56,6 +101,7 @@ async function getWeather(query, { save = true } = {}) {
   } catch (error) {
     if (currentRequest !== requestNumber) return;
     setStatus(error.message || "Unable to load weather. Please try again.", true);
+    document.body.style.removeProperty("--weather-background-image");
     displayContent.innerHTML = "";
     hourlyGrid.innerHTML = '<div class="empty">Try another city or check your connection.</div>';
     dailyList.innerHTML = "";
